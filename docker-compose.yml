@@ -10,21 +10,22 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    app:
     environment:
       DB_HOST: db
       DB_NAME: bhadaa_maa
       DB_USER: bhadaa_user
-      DB_PASS: bhadaa_password
+      DB_PASS: 2YYzQA2CAjpbkIS+Z3tM50ruoKtwGM4R   
     restart: always
 
   db:
     image: mysql:8.0
-    container_name: bhadaa_maa_db
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: <second_new_password>
       MYSQL_DATABASE: bhadaa_maa
       MYSQL_USER: bhadaa_user
-      MYSQL_PASSWORD: bhadaa_password
+      MYSQL_PASSWORD: 2YYzQA2CAjpbkIS+Z3tM50ruoKtwGM4R
+      
     volumes:
       - db_data:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
